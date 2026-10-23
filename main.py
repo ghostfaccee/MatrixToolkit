@@ -55,7 +55,16 @@ def task5(matrix):
     '''
     Выводит на экран элементы массива кратные 5
     '''
-    
+    print("Элементы, кратные 5, и их индексы:")
+    found = False
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if matrix[i][j] % 5 == 0 and matrix[i][j] != 0:
+                print(f"Элемент {matrix[i][j]} -> индекс [{i}][{j}]")
+                found = True
+    if not found:
+        print("Таких элементов нет.")
+
 def create_matrix_random(rows, cols):
     '''
     Создать матрицу случайно
