@@ -65,6 +65,22 @@ def task5(matrix):
     if not found:
         print("Таких элементов нет.")
 
+def task_17_sort_columns(matrix):
+    '''
+    №17: Упорядочить по возрастанию элементы каждого столбца матрицы.
+    '''
+    if not matrix:
+        return matrix
+    rows = len(matrix)
+    cols = len(matrix[0])
+    
+    for j in range(cols):
+        for i in range(rows):
+            for k in range(rows - 1 - i):
+                if matrix[k][j] > matrix[k + 1][j]:
+                    matrix[k][j], matrix[k + 1][j] = matrix[k + 1][j], matrix[k][j]
+    return matrix
+
 def create_matrix_random(rows, cols):
     '''
     Создать матрицу случайно
