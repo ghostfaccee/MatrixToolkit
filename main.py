@@ -99,6 +99,20 @@ def task24(matrix):
                 
     return max_val, max_row, max_col
 
+def task28(matrix):
+    '''
+    №28: Найти все неповторяющиеся элементы двумерного массива.
+    '''
+    if not matrix:
+        return []
+    
+    all_elements = [elem for row in matrix for elem in row]
+    
+    counts = Counter(all_elements)
+    
+    unique_elements = [elem for elem, count in counts.items() if count == 1]
+    return unique_elements
+
 def create_matrix_random(rows, cols):
     '''
     Создать матрицу случайно
@@ -162,7 +176,8 @@ def main():
                 ' 1. Вывести на экран элементы массива, кратные 5, и их индексы.\n'
                 ' 2. Составьте программу, упорядочивающую по возрастанию элементы каждого столбца матрицы размером m*n.\n'
                 ' 3. Найти номер строки и столбца максимального элемента двумерного массива.\n'
-                ' 4. Выход.'
+                ' 4. Найти все неповторяющиеся элементы двумерного массива целых чисел.\n'
+                ' 5. Выход.'
             )
             command = input(' [->] Введите команду: ')
             if command == '1':
@@ -176,6 +191,9 @@ def main():
                     f'  * Строка: {row+1}\n'
                     f'  * Столбец: {col+1}'
                 )
+            if command == '4':
+                unique_els = task28(matrix)
+                print(f'  {unique_els}')
             else:
                 continue
 
