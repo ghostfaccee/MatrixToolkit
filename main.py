@@ -51,6 +51,11 @@ def create_matrix_manual(rows, cols):
         matrix.append(row)
     return matrix
 
+def task5(matrix):
+    '''
+    Выводит на экран элементы массива кратные 5
+    '''
+    
 def create_matrix_random(rows, cols):
     '''
     Создать матрицу случайно
