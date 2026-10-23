@@ -51,6 +51,20 @@ def create_matrix_manual(rows, cols):
         matrix.append(row)
     return matrix
 
+def task5(matrix):
+    '''
+    Выводит на экран элементы массива кратные 5
+    '''
+    print('Элементы, кратные 5, и их индексы:')
+    found = False
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if matrix[i][j] % 5 == 0 and matrix[i][j] != 0:
+                print(f'Элемент {matrix[i][j]} -> индекс [{i}][{j}]')
+                found = True
+    if not found:
+        print("Таких элементов нет.")
+
 def create_matrix_random(rows, cols):
     '''
     Создать матрицу случайно
@@ -110,8 +124,15 @@ def main():
                 print(' [!] Сначала создайте массив.')
                 continue
             print('\nФУНКЦИИ:')
-            print('Функции пока не добавлены (они будут здесь).')
-            input('Нажмите Enter для возврата...')
+            print(
+                ' 1. Вывести на экран элементы массива, кратные 5, и их индексы.\n'
+                ' 2. Выход.'
+            )
+            command = input(' [->] Введите команду: ')
+            if command == '1':
+                task5(matrix)
+            else:
+                continue
 
         elif choice == '5':
             print('Выход из программы.')
