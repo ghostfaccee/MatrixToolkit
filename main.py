@@ -113,6 +113,39 @@ def task28(matrix):
     unique_elements = [elem for elem, count in counts.items() if count == 1]
     return unique_elements
 
+def task32(matrix):
+    '''
+    №32: Удалить строку и столбец, на пересечении которых расположен минимальный элемент.
+    '''
+    if not matrix:
+        return matrix
+        
+    min_val = matrix[0][0]
+    min_row = 0
+    min_col = 0
+    
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if matrix[i][j] < min_val:
+                min_val = matrix[i][j]
+                min_row = i
+                min_col = j
+                
+    print(f'Минимальный элемент: {min_val} (строка {min_row}, столбец {min_col})')
+    
+    new_matrix = []
+    for i in range(len(matrix)):
+        if i == min_row:
+            continue
+        new_row = []
+        for j in range(len(matrix[i])):
+            if j == min_col:
+                continue
+            new_row.append(matrix[i][j])
+        new_matrix.append(new_row)
+        
+    return new_matrix
+
 def create_matrix_random(rows, cols):
     '''
     Создать матрицу случайно
@@ -177,7 +210,8 @@ def main():
                 ' 2. Составьте программу, упорядочивающую по возрастанию элементы каждого столбца матрицы размером m*n.\n'
                 ' 3. Найти номер строки и столбца максимального элемента двумерного массива.\n'
                 ' 4. Найти все неповторяющиеся элементы двумерного массива целых чисел.\n'
-                ' 5. Выход.'
+                ' 5. Удалите из массива строку и столбец, на пересечении которых расположен минимальный элемент.\n'
+                ' 6. Выход.'
             )
             command = input(' [->] Введите команду: ')
             if command == '1':
@@ -194,6 +228,9 @@ def main():
             if command == '4':
                 unique_els = task28(matrix)
                 print(f'  {unique_els}')
+            if command == '5':
+                res = task32(matrix)
+                print_matrix(res)
             else:
                 continue
 
