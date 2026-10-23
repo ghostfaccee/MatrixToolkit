@@ -65,6 +65,22 @@ def task5(matrix):
     if not found:
         print("Таких элементов нет.")
 
+def task17(matrix):
+    '''
+    №17: Упорядочить по возрастанию элементы каждого столбца матрицы.
+    '''
+    if not matrix:
+        return matrix
+    rows = len(matrix)
+    cols = len(matrix[0])
+    
+    for j in range(cols):
+        for i in range(rows):
+            for k in range(rows - 1 - i):
+                if matrix[k][j] > matrix[k + 1][j]:
+                    matrix[k][j], matrix[k + 1][j] = matrix[k + 1][j], matrix[k][j]
+    return matrix
+
 def create_matrix_random(rows, cols):
     '''
     Создать матрицу случайно
@@ -126,11 +142,14 @@ def main():
             print('\nФУНКЦИИ:')
             print(
                 ' 1. Вывести на экран элементы массива, кратные 5, и их индексы.\n'
-                ' 2. Выход.'
+                ' 2. Составьте программу, упорядочивающую по возрастанию элементы каждого столбца матрицы размером m*n.\n'
+                ' 3. Выход.'
             )
             command = input(' [->] Введите команду: ')
             if command == '1':
                 task5(matrix)
+            if command == '2':
+                task17(matrix)
             else:
                 continue
 
