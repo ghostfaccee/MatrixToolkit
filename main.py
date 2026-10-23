@@ -81,6 +81,24 @@ def task17(matrix):
                     matrix[k][j], matrix[k + 1][j] = matrix[k + 1][j], matrix[k][j]
     return matrix
 
+def task24(matrix):
+    '''№24: Найти номер строки и столбца максимального элемента.'''
+    if not matrix:
+        return None, None, None
+        
+    max_val = matrix[0][0]
+    max_row = 0
+    max_col = 0
+    
+    for i in range(len(matrix)):
+        for j in range(len(matrix[i])):
+            if matrix[i][j] > max_val:
+                max_val = matrix[i][j]
+                max_row = i
+                max_col = j
+                
+    return max_val, max_row, max_col
+
 def create_matrix_random(rows, cols):
     '''
     Создать матрицу случайно
@@ -143,13 +161,21 @@ def main():
             print(
                 ' 1. Вывести на экран элементы массива, кратные 5, и их индексы.\n'
                 ' 2. Составьте программу, упорядочивающую по возрастанию элементы каждого столбца матрицы размером m*n.\n'
-                ' 3. Выход.'
+                ' 3. Найти номер строки и столбца максимального элемента двумерного массива.\n'
+                ' 4. Выход.'
             )
             command = input(' [->] Введите команду: ')
             if command == '1':
                 task5(matrix)
             if command == '2':
                 task17(matrix)
+            if command == '3':
+                max_val, row, col = task24(matrix)
+                print(
+                    f'  * Максимальное знание: {max_val}\n'
+                    f'  * Строка: {row+1}\n'
+                    f'  * Столбец: {col+1}'
+                )
             else:
                 continue
 
