@@ -1,0 +1,123 @@
+'''
+Первая реализация
+'''
+
+import random
+from collections import Counter
+
+def print_matrix(matrix):
+    '''
+    Вывод матрицы
+    '''
+    if not matrix:
+        print('Матрица пуста')
+        return
+    max_width = max(len(str(elem)) for row in matrix for elem in row) if matrix else 1
+    for row in matrix:
+        print('  '+ ' '.join(f'{elem:>{max_width}}' for elem in row))
+    print()
+
+def get_matrix_size():
+    '''
+    Ввод ращмерности матрицы
+    '''
+    try:
+        rows = int(input('Введите количество строк (высота): '))
+        cols = int(input('Введите количество столбцов (ширина): '))
+        if rows <= 0 or cols <= 0:
+            print('Размеры должны быть положительными.')
+            return None, None
+        return rows, cols
+    except ValueError:
+        print('Ошибка ввода. Введите целые числа.')
+        return None, None
+
+def create_matrix_manual(rows, cols):
+    '''
+    Ввод элементов матрциы
+    '''
+    matrix = []
+    print('Введите элементы массива:')
+    for i in range(rows):
+        row = []
+        for j in range(cols):
+            while True:
+                try:
+                    val = int(input(f'Элемент [{i}][{j}]: '))
+                    row.append(val)
+                    break
+                except ValueError:
+                    print('Ошибка. Введите целое число.')
+        matrix.append(row)
+    return matrix
+
+def create_matrix_random(rows, cols):
+    '''
+    Создать матрицу случайно
+    '''
+    return [[random.randint(0, 100) for _ in range(cols)] for _ in range(rows)]
+
+def main():
+    '''
+    Главная функция
+    '''
+    print('--- Программа для работы с массивами ---')
+    print('---        v0.1 (бета версия)        ---')
+    matrix = []
+    rows, cols = 0, 0
+
+    while True:
+        print('\nМЕНЮ: ')
+        print(' 1. Ввод размера массива')
+        print(' 2. Создание массива (вручную/автоматически/назад)')
+        print(' 3. Просмотр созданного массива')
+        print(' 4. Выполнение функций')
+        print(' 5. Выход')
+        
+        choice = input(' [->] Выберите пункт: ')
+
+        if choice == '1':
+            rows, cols = get_matrix_size()
+            if rows is not None:
+                print(f' [*] Размер установлен: {rows}x{cols}')
+
+        elif choice == '2':
+            if rows == 0 or cols == 0:
+                print(' [!] Сначала введите размер массива (пункт 1).')
+                continue
+            print(' [?] Как Вы хотите создать массив?')
+            print('  1. Вручную')
+            print('  2. Автоматически')
+            print('  3. Назад')
+            sub_choice = input(' [->] Выберите вариант: ')
+            if sub_choice == '1':
+                matrix = create_matrix_manual(rows, cols)
+                print(' [*] Массив создан вручную.')
+            elif sub_choice == '2':
+                matrix = create_matrix_random(rows, cols)
+                print(' [*] Массив создан автоматически.')
+            elif sub_choice == '3':
+                continue
+            else:
+                print(' [!] Неверный ввод.')
+
+        elif choice == '3':
+            print(' Текущий массив:')
+            print_matrix(matrix)
+
+        elif choice == '4':
+            if not matrix:
+                print(' [!] Сначала создайте массив.')
+                continue
+            print('\nФУНКЦИИ:')
+            print('Функции пока не добавлены (они будут здесь).')
+            input('Нажмите Enter для возврата...')
+
+        elif choice == '5':
+            print('Выход из программы.')
+            break
+        else:
+            print('Неверный ввод. Попробуйте снова.')
+
+if __name__ == '__main__':
+    main()
